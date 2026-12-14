@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ENTER AI 연합동아리</title>
+<meta name="claude:search" content="대학생 AI 연합동아리 ENTER의 소개 사이트. 웹툰처럼 넘어가는 오프닝 스토리, 과제반·취미반·취준반 6회차 커리큘럼과 도구 카드, AI 레벨테스트, AI 리더보드 모음, 지원 버튼이 있다. 남색 바탕에 파스텔 3D 캐릭터가 등장하는 동아리 홈페이지.">
+<meta name="description" content="나도 딸깍하고 싶어… 대학생 AI 연합동아리 ENTER. 과제반·취미반·취준반 신규 부원 모집.">
+<meta name="theme-color" content="#0B0F1E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ENTER · 대학생 AI 연합동아리">
+<meta property="og:description" content="AI도 학교 다녔다. 이제 네 차례야. 과제반·취미반·취준반 신규 부원 모집 (12.15 ~ 1.11)">
+<meta property="og:image" content="https://justbeatit0503-dot.github.io/enter_ai/assets/og.jpg">
+<meta property="og:url" content="https://justbeatit0503-dot.github.io/enter_ai/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ 오프닝 스토리 ============ -->
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="ENTER 오프닝 스토리">
+  <div class="intro-bar" id="introBar"></div>
+  <div class="intro-top">
+    <span class="intro-brand">ENTER<span>⏎</span></span>
+    <button class="intro-skip" id="introSkip" type="button">건너뛰기</button>
+  </div>
+  <div class="intro-track" id="introTrack">
+
+    <section class="cut" data-d="4200">
+      <p class="narr">여기는 <b>AI 학교</b>.<br>인간을 만나기 전, AI들이 공부하는 곳.</p>
+      <div class="frame kb"><img src="assets/img/bg-school.webp" alt="꽃이 핀 미래형 AI 학교 캠퍼스"></div>
+    </section>
+
+    <section class="cut" data-d="5400">
+      <p class="narr">올해 신입생은 넷.</p>
+      <div class="lineup">
+        <figure class="kid" style="--i:0"><img src="assets/img/char-gpt.webp" alt="GPT 캐릭터"><figcaption><b>GPT</b><span>"뭐든 다 해볼래! 그림도, 대화도!"</span></figcaption></figure>
+        <figure class="kid" style="--i:1"><img src="assets/img/char-claude.webp" alt="Claude 캐릭터"><figcaption><b>Claude</b><span>"글이랑 코드는 나한테 맡겨."</span></figcaption></figure>
+        <figure class="kid" style="--i:2"><img src="assets/img/char-gemini.webp" alt="Gemini 캐릭터"><figcaption><b>Gemini</b><span>"보고, 듣고, 검색하고, 사진 편집까지!"</span></figcaption></figure>
+        <figure class="kid" style="--i:3"><img src="assets/img/char-grok.webp" alt="Grok 캐릭터"><figcaption><b>Grok</b><span>"…실시간 소식은 내가 제일 빨라."</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="cut" data-d="5800">
+      <p class="narr">각자 듣고 싶은 수업만 골라 듣는 학교.</p>
+      <div class="sheet">
+        <div class="sheet-h">2026 봄학기 수강 신청 결과</div>
+        <div class="row"><img src="assets/img/char-gpt.webp" alt=""><b>GPT</b><span>글쓰기</span><span>이미지 그리기</span><span>음성 대화</span><span>검색</span></div>
+        <div class="row"><img src="assets/img/char-claude.webp" alt=""><b>Claude</b><span>글쓰기</span><span>코딩</span><span>긴 문서 읽기</span><span class="skip">이미지 그리기<i class="stamp">결석</i></span></div>
+        <div class="row"><img src="assets/img/char-gemini.webp" alt=""><b>Gemini</b><span>영상 이해</span><span>사진 편집</span><span>검색</span><span>이미지 그리기</span></div>
+        <div class="row"><img src="assets/img/char-grok.webp" alt=""><b>Grok</b><span>실시간 뉴스</span><span>농담</span><span>이미지 그리기</span></div>
+      </div>
+    </section>
+
+    <section class="cut" data-d="4800">
+      <p class="narr">미술 시간. 그런데 한 자리가 비어 있다…</p>
+      <div class="frame">
+        <img src="assets/img/scene-art.webp" alt="미술 수업 중인 GPT, Gemini, Grok과 창밖 도서관의 Claude">
+        <span class="sfx" style="left:6%;top:8%">땡땡이!</span>
+        <span class="bub" style="right:4%;top:5%">그림은 패스~<br>난 도서관!</span>
+      </div>
+    </section>
+
+    <section class="cut" data-d="4600">
+      <p class="narr">그리고 드디어, 졸업식.</p>
+      <div class="frame">
+        <img src="assets/img/scene-grad.webp" alt="졸업모를 던지며 기뻐하는 네 캐릭터">
+        <span class="bub big" style="left:50%;top:70%;transform:translateX(-50%)">이제 인간을 만나러 가자!</span>
+      </div>
+    </section>
+
+    <section class="cut" data-d="4600">
+      <p class="narr">학교 끝의 커다란 문, <b>Entrance</b>.</p>
+      <div class="frame glow">
+        <img src="assets/img/scene-entrance.webp" alt="손을 잡고 빛나는 Entrance 문 앞에 선 네 캐릭터의 뒷모습">
+        <span class="bub big" style="left:6%;top:30%">우리 가보자!</span>
+      </div>
+    </section>
+
+    <section class="cut" data-d="0">
+      <p class="narr">문 너머엔, 인간들이 기다리고 있었다.</p>
+      <div class="frame kb"><img src="assets/img/bg-street.webp" alt="AI와 사람이 함께 지내는 꽃길 거리"></div>
+      <div class="finale">
+        <p class="fin-line">그리고 그 인간이 바로 <b>너</b>야.</p>
+        <div class="fin-btns">
+          <a class="btn pri" data-apply href="#">딸깍, 지원하기</a>
+          <button class="btn ghost" id="introClose" type="button">사이트 둘러보기</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <button class="intro-nav prev" id="introPrev" type="button" aria-label="이전 컷">‹</button>
+  <button class="intro-nav next" id="introNext" type="button" aria-label="다음 컷">›</button>
+</div>
+
+<!-- ============ 헤더 ============ -->
+<header class="top">
+  <a class="logo" href="#home" aria-label="ENTER 홈">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="url(#lg)"/><path d="M28 12v8a4 4 0 0 1-4 4H13" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="m17 19.5-4.5 4.5 4.5 4.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="40" y2="40"><stop stop-color="#8B6CFF"/><stop offset="1" stop-color="#3FA8FF"/></linearGradient></defs></svg>
+    <span>ENTER</span>
+  </a>
+  <nav class="links scroll" aria-label="섹션">
+    <a href="#classes">커리큘럼</a>
+    <a href="#test">레벨테스트</a>
+    <a href="#works">결과물</a>
+    <a href="#news">뉴스룸</a>
+    <a href="#info">활동 안내</a>
+  </nav>
+  <button class="replay" id="replay" type="button">▶ 스토리</button>
+  <a class="btn pri sm" data-apply href="#">지원하기</a>
+</header>
+
+<main>
+<!-- ============ 히어로 ============ -->
+<section class="hero band" id="home">
+  <div class="hero-txt">
+    <p class="boot"><span>&gt; ENTER-AI booting…</span> <i></i></p>
+    <h1>AI도 학교 다녔다.<br>이제 네 차례야.</h1>
+    <p class="lead">전공, AI 경험 상관없이. 과제·취미·취업, 원하는 반에서 AI를 <b>딸깍</b> 하는 법을 배워요. 대학생 AI 연합동아리 <b>ENTER</b>.</p>
+    <div class="cta">
+      <a class="btn pri" data-apply href="#">딸깍, 지원하기</a>
+      <a class="btn ghost" href="#test">내 AI 레벨 테스트</a>
+    </div>
+    <p class="dday" id="dday"></p>
+  </div>
+  <div class="hero-pic" aria-hidden="true">
+    <div class="halo"></div>
+    <div class="crew">
+      <img class="c1" src="assets/img/char-claude.webp" alt="">
+      <img class="c2" src="assets/img/char-gpt.webp" alt="">
+      <img class="c3" src="assets/img/char-gemini.webp" alt="">
+      <img class="c4" src="assets/img/char-grok.webp" alt="">
+    </div>
+    <span class="chip k1">📚 과제반</span>
+    <span class="chip k2">🎨 취미반</span>
+    <span class="chip k3">💼 취준반</span>
+  </div>
+</section>
+
+<section class="facts band">
+  <div class="fact"><b>3개 반</b><span>과제 · 취미 · 취준</span></div>
+  <div class="fact"><b>6회차</b><span>반별 핵심만 압축</span></div>
+  <div class="fact"><b>서울 오프라인</b><span>홍대 · 신촌 · 서울대입구</span></div>
+  <div class="fact"><b>월 1만 원</b><span>학기제 · 3개월 권장</span></div>
+</section>
+
+<!-- ============ 커리큘럼 ============ -->
+<section class="band classes" id="classes">
+  <div class="wrap">
+    <h2>반마다 6회차, 끝나면 결과물이 남아요</h2>
+    <p class="sec-lead">회차를 누르면 언제·왜 쓰는지, 어떻게 하는지, 실제 예시 프롬프트와 공식 사이트까지 볼 수 있어요.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="classPanel"></div>
+  </div>
+</section>
+
+<!-- ============ 레벨테스트 ============ -->
+<section class="band test" id="test">
+  <div class="wrap">
+    <h2>나는 AI를 얼마나 알까?</h2>
+    <p class="sec-lead">10문항, 3분. 입문부터 고급까지 섞여 나와요. 결과에 맞는 반도 추천해드려요.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<!-- ============ 결과물 ============ -->
+<section class="band works" id="works">
+  <div class="wrap">
+    <h2>6회차 뒤, 이런 결과물이 남아요</h2>
+    <p class="sec-lead">반별 대표 결과물을 한 장으로 정리했어요. 눌러서 전체를 보세요.</p>
+    <div class="work-grid" id="workGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 뉴스룸 ============ -->
+<section class="band news" id="news">
+  <div class="wrap">
+    <h2>요즘 AI, 누가누가 잘하나</h2>
+    <p class="sec-lead">순위는 매달 바뀌어요. 최신 순위는 아래 세 곳에서 직접 확인하세요.</p>
+    <div class="boards" id="boards"></div>
+    <div class="news-head">
+      <h3>2024 → 2026, 한 달에 한 줄</h3>
+      <div class="years" role="tablist" id="years"></div>
+    </div>
+    <p class="news-lead">대학생에게 중요한 AI 뉴스를 한 달에 하나씩 골랐어요. 3년만 훑어도 흐름이 보여요.</p>
+    <ol class="news-grid" id="newsGrid"></ol>
+  </div>
+</section>
+
+<!-- ============ 활동 안내 ============ -->
+<section class="band info" id="info">
+  <div class="wrap two">
+    <div>
+      <h2>활동 안내</h2>
+      <ul class="spec">
+        <li><b>장소</b><span>서울 오프라인 중심 (홍대, 신촌, 서울대입구 등)</span></li>
+        <li><b>운영</b><span>학기제, 3개월 이상 활동 권장</span></li>
+        <li><b>회비</b><span>월 10,000원</span></li>
+        <li><b>모집</b><span>2026.12.15 ~ 2027.01.11</span></li>
+        <li><b>대상</b><span>전공·AI 경험 무관, 대학생 누구나</span></li>
+      </ul>
+      <h3>이런 분들 환영해요</h3>
+      <ul class="welcome">
+        <li>지피티랑 맨날 싸우는 사람</li>
+        <li>과제나 공부에 AI를 활용하고 싶은 사람</li>
+        <li>취미로 나만의 서비스를 만들어보고 싶은 사람</li>
+        <li>취업을 위해 새로운 기술과 경험을 쌓고 싶은 사람</li>
+      </ul>
+    </div>
+    <div>
+      <h2>자주 묻는 질문</h2>
+      <div class="faq" id="faq"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band final">
+  <div class="wrap final-in">
+    <img src="assets/img/char-gpt.webp" alt="" class="fin-kid">
+    <div>
+      <h2>문은 열려 있어요. 들어오기만 하면 돼요.</h2>
+      <p>지원서는 AI랑 대화하듯 3분이면 끝나요.</p>
+      <div class="cta">
+        <a class="btn pri" data-apply href="#">딸깍, 지원하기</a>
+        <a class="btn ghost" id="contactBtn" href="#" hidden>문의하기</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot band">
+  <p><b>ENTER</b> 대학생 AI 연합동아리</p>
+  <p>ENTER는 정치 및 각종 종교·시민단체와 무관합니다.</p>
+  <p>소개된 서비스의 이름과 로고는 각 회사의 상표이며, 예시 화면은 이해를 돕기 위해 재구성했어요.</p>
+</footer>
+
+<!-- 결과 카드 모달 -->
+<div class="modal" id="cardModal" hidden>
+  <div class="modal-box">
+    <img id="cardImg" alt="내 AI 레벨 결과 카드">
+    <p class="hint">이미지를 길게 누르거나 우클릭해서 저장하세요.</p>
+    <div class="cta"><a class="btn pri sm" id="cardDl" download="ENTER-AI-레벨.png" href="#">PNG 저장</a><button class="btn ghost sm" id="cardClose" type="button">닫기</button></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/intro.js"></script>
+</body>
+</html>
