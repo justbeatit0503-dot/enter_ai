@@ -11,6 +11,6 @@ AI도 학교 다녔다. 이제 네 차례야.
 - `public/works/` 반별 결과물 예시 한 장
 - `public/assets/img/` 캐릭터·배경 이미지
 
-- 사이트: https://enter-ai.mullae-lab.workers.dev
+- 사이트: https://enter-ai.pages.dev
 
-빌드 없음. 파일을 고쳐서 main에 올리면 Cloudflare(Workers 정적 배포)가 1~2분 뒤 자동 배포해요.
+빌드 없음. 파일을 고쳐서 main에 올리면 Cloudflare Pages가 1~2분 뒤 자동 배포해요.
