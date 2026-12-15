@@ -66,6 +66,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .crew .c4{right:10%;bottom:4%;width:30%;z-index:3;animation-delay:-3s}
 @keyframes bob{50%{transform:translateY(-12px)}}
 .chip{position:absolute;padding:8px 14px;border-radius:999px;background:rgba(21,28,54,.86);border:1px solid var(--line);font-weight:700;font-size:14px;backdrop-filter:blur(6px);white-space:nowrap}
+a.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:var(--ink);text-decoration:none;cursor:pointer;z-index:2;transition:transform .2s,border-color .2s,box-shadow .2s}
+a.chip i{font-style:normal;color:var(--cyan);font-size:17px;line-height:1;transition:translate .2s}
+a.chip:hover,a.chip:focus-visible{transform:translateY(-3px);border-color:var(--vio);box-shadow:0 10px 26px rgba(124,92,255,.35)}
+a.chip:hover i{translate:3px 0}
+.work.spot{animation:spot 1.8s ease-out}
+@keyframes spot{0%,40%{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(34,211,238,.45),0 16px 40px rgba(124,92,255,.35)}100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}}
 .k1{left:0;bottom:22%}.k2{right:0;top:40%}.k3{left:26%;top:2%}
 @media(max-width:820px){
   .hero{grid-template-columns:1fr;min-height:0;text-align:left}

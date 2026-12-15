@@ -267,10 +267,21 @@
   ];
   $('#workGrid').innerHTML = works.map(w => {
     const c = D.classes.find(k => k.id === w.c);
-    return `<a class="work" href="works/${w.c}.html">
+    return `<a class="work" id="work-${w.c}" href="works/${w.c}.html">
       <div class="pg"><img src="assets/img/work-${w.c}.webp" alt="${esc(c.name)} 결과물 미리보기" loading="lazy"></div>
       <div><b>${c.emoji} ${esc(c.name)} · ${esc(w.t)}</b><p>${esc(w.d)}</p><em>한 장 전체 보기 →</em></div></a>`;
   }).join('');
+
+  // hero chips → jump to that class's example card and spotlight it
+  document.querySelectorAll('.chip[data-work]').forEach(a => a.addEventListener('click', e => {
+    const card = document.getElementById('work-' + a.dataset.work);
+    if (!card) return;
+    e.preventDefault();
+    card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    history.replaceState(null, '', '#work-' + a.dataset.work);
+    card.classList.remove('spot'); void card.offsetWidth; card.classList.add('spot');
+    setTimeout(() => card.focus({ preventScroll: true }), 700);
+  }));
 
   /* ---------- boards, faq ---------- */
   $('#boards').innerHTML = D.boards.map(b => `
