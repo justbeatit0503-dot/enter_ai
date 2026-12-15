@@ -61,13 +61,15 @@
   // ---- camera ----
   let W = 0, H = 0, S0 = 1;
   function fit() {
-    W = intro.clientWidth; H = intro.clientHeight;
-    // cover width on wide screens; on tall phones show a band ≈58% of the world
-    S0 = Math.max(W / 1536, Math.min(H * 0.66, W * 1.3) / 1024);
+    // never measure a hidden overlay: fall back to the window size
+    W = intro.clientWidth || innerWidth || 1; H = intro.clientHeight || innerHeight || 1;
+    // cover width on wide screens; on tall phones show a band of the world
+    S0 = Math.max(W / 1536, Math.min(H * 0.66, W * 1.3) / 1024) || 1;
   }
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   function cam(b, c, ms) {
     b.cam = c;
+    if (!(W > 1 && H > 1)) fit();
     const S = S0 * c.z, ww = 1536 * S, wh = 1024 * S;
     const tx = ww <= W ? (W - ww) / 2 : clamp(W / 2 - c.x * S, W - ww, 0);
     let ty;
@@ -80,33 +82,40 @@
     b.el.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${S.toFixed(4)})`;
   }
 
+  // ---- timers: every scheduled callback belongs to one "generation".
+  // Any navigation bumps the generation, so stale callbacks can never fire. ----
+  let gen = 0, timers = [];
+  function later(fn, ms) { const g = gen; timers.push(setTimeout(() => { if (g === gen) fn(); }, ms)); }
+  function cancelAll() { gen++; timers.forEach(clearTimeout); timers = []; clearInterval(typeT); typing = false; }
+
   // ---- dialogue typing ----
-  let bi = 0, li = 0, typing = false, typeT = 0, holdT = 0, busy = false, done = false;
+  let bi = 0, li = 0, typing = false, typeT = 0, busy = false, done = false, pending = null;
   function tokens(html) { return html.match(/<[^>]+>|&[a-z]+;|[\s\S]/g) || []; }
-  function type(html, after) {
+  function type(html, hold) {
     clearInterval(typeT); const tk = tokens(html); let n = 0;
-    dlg.classList.remove('done'); typing = true;
-    if (reduce) { say.innerHTML = html; return finishType(after); }
+    dlg.classList.remove('done'); typing = true; pending = { html, hold };
+    if (reduce) { say.innerHTML = html; return finishType(); }
     say.innerHTML = '';
+    const g = gen;
     typeT = setInterval(() => {
+      if (g !== gen) return clearInterval(typeT);
       do { n++; } while (n < tk.length && tk[n - 1][0] === '<');
       say.innerHTML = tk.slice(0, n).join('');
-      if (n >= tk.length) finishType(after);
+      if (n >= tk.length) finishType();
     }, 42);
-    type.after = after; type.html = html;
   }
-  function finishType(after) {
-    clearInterval(typeT); typing = false; dlg.classList.add('done'); after && after();
+  function finishType() {
+    clearInterval(typeT); typing = false; dlg.classList.add('done');
+    if (pending) { say.innerHTML = pending.html; later(advance, pending.hold); }
   }
 
   function showLine() {
     const b = BEATS[bi], L = b.lines[li];
-    clearTimeout(holdT);
     b.el.dataset.say = L.w || '';
     dlg.classList.toggle('nar', !L.w);
     if (L.w) {
       const c = CAST[L.w];
-      who.style.setProperty('--wc', c.c); who.style.background = c.c;
+      who.style.background = c.c;
       who.querySelector('b').textContent = c.n;
       who.querySelector('img').src = IMG + (L.w === 'all' ? 'cheer-gpt' : 'walk-' + L.w) + '.webp';
     }
@@ -114,13 +123,13 @@
     if (L.cam) cam(b, L.cam, L.glide || 1500);
     segs[bi].style.width = ((li + 1) / b.lines.length * 100) + '%';
     const plain = L.t.replace(/<[^>]+>/g, '');
-    type(L.t, () => { holdT = setTimeout(advance, L.hold || 1500 + plain.length * 30); });
+    type(L.t, L.hold || 1500 + plain.length * 30);
   }
 
   function advance() {
-    if (busy || done) return;
-    if (typing) { say.innerHTML = type.html; finishType(type.after); return; }
-    clearTimeout(holdT);
+    if (busy || done || intro.hidden) return;
+    if (typing) { cancelAll(); finishType(); return; }   // complete the line now
+    cancelAll();
     const b = BEATS[bi];
     if (li < b.lines.length - 1) { li++; showLine(); }
     else if (bi < BEATS.length - 1) go(bi + 1, true);
@@ -134,46 +143,49 @@
 
   function go(n, play) {
     n = clamp(n, 0, BEATS.length - 1);
-    clearTimeout(holdT); clearInterval(typeT); typing = false;
+    cancelAll(); pending = null;
     intro.classList.remove('fin'); done = false;
+    intro.scrollTop = intro.scrollLeft = 0;
     const old = BEATS[bi], nb = BEATS[n];
-    const useFlash = play && old.flash && !reduce;
+    const useFlash = play && old !== nb && old.flash && !reduce;
     busy = true;
-    if (old !== nb) {
-      if (play && old.exit) cam(old, old.exit, useFlash ? 900 : 1100);
-      old.el.classList.remove('cur');
-      setTimeout(() => { if (BEATS[bi] !== old) reset(old); }, 1000);
-    }
+    if (old !== nb && play && old.exit) cam(old, old.exit, useFlash ? 900 : 1100);
     const enter = () => {
+      // exactly one current beat, always
+      BEATS.forEach(b => { if (b !== nb) b.el.classList.remove('cur'); });
       reset(nb); cam(nb, nb.start, 0); void nb.el.offsetWidth;
       nb.el.classList.add('cur', 'on');
       bi = n; li = 0;
       segs.forEach((s, k) => { s.style.width = k < n ? '100%' : '0'; });
       prevB.disabled = n === 0;
-      setTimeout(() => { busy = false; showLine(); }, useFlash ? 350 : 450);
-      if (useFlash) setTimeout(() => flash.classList.remove('on'), 250);
+      later(() => BEATS.forEach(b => { if (b !== nb) reset(b); }), 1000);   // after the cross-fade
+      later(() => { busy = false; showLine(); }, useFlash ? 350 : 450);
+      if (useFlash) later(() => flash.classList.remove('on'), 250);
+      else flash.classList.remove('on');
     };
-    if (useFlash) { flash.classList.add('on'); setTimeout(enter, 750); }
+    if (useFlash) { flash.classList.add('on'); later(enter, 750); }
     else enter();
   }
 
   function finale() {
-    done = true; segs[bi].style.width = '100%';
+    cancelAll(); done = true; busy = false; segs[bi].style.width = '100%';
     BEATS[bi].el.dataset.say = '';
     cam(BEATS[bi], { x: 785, y: 600, z: 1 }, 1800);
     intro.classList.add('fin');
   }
 
   function open() {
-    fit();
-    BEATS.forEach(reset); flash.classList.remove('on');
-    intro.classList.remove('out', 'fin'); intro.hidden = false; done = false;
+    cancelAll();
+    intro.hidden = false; intro.classList.remove('out', 'fin'); done = false;
     document.body.classList.add('lock');
+    fit();                                  // measure only once visible
+    BEATS.forEach(b => { reset(b); cam(b, b.start, 0); });
+    flash.classList.remove('on');
     bi = 0; go(0, false);
     $('introSkip').focus({ preventScroll: true });
   }
   function close() {
-    clearTimeout(holdT); clearInterval(typeT); done = true;
+    cancelAll(); done = true; busy = false;
     intro.classList.add('out'); document.body.classList.remove('lock');
     setTimeout(() => { if (intro.classList.contains('out')) intro.hidden = true; }, 500);
     $('replay').focus({ preventScroll: true });
@@ -199,6 +211,6 @@
     else if (e.key === 'ArrowLeft') prevB.onclick();
     else if (e.key === 'Escape') close();
   });
-  addEventListener('resize', () => { fit(); BEATS.forEach(b => cam(b, b.cam, 0)); });
+  addEventListener('resize', () => { if (intro.hidden) return; fit(); BEATS.forEach(b => cam(b, b.cam, 0)); });
   open();
 })();
