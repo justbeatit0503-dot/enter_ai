@@ -340,6 +340,8 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);bord
 .fin-line b{color:var(--cyan);font-weight:400}
 .fin-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 @media(max-width:700px){.intro-brand{font-size:16px}.dlg{padding:22px 18px 18px;min-height:112px}}
+.dlg:not(.nar){padding-top:34px}
+.dlg .who{top:-20px}
 body.lock{overflow:hidden}
 
 @media (prefers-reduced-motion:reduce){
