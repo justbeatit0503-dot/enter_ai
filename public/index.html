@@ -22,80 +22,39 @@
 </head>
 <body>
 
-<!-- ============ 오프닝 스토리 ============ -->
+<!-- ============ 오프닝 스토리 (게임형 컷신) ============ -->
 <div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="ENTER 오프닝 스토리">
-  <div class="intro-bar" id="introBar"></div>
-  <div class="intro-top">
-    <span class="intro-brand">ENTER<span>⏎</span></span>
-    <button class="intro-skip" id="introSkip" type="button">건너뛰기</button>
+  <div class="iv" id="introView">
+    <div class="beat" data-b="0"><img class="bg" src="assets/img/intro/bg-1-campus.webp" alt="파스텔톤 AI 학교 캠퍼스 앞 광장"><div class="ch wi gpt" style="--x:480;--y:885;--h:250;--d:0.0s"><div class="hop"><div class="bd"><img src="assets/img/intro/walk-gpt.webp" alt=""></div><i class="emo">!</i></div></div><div class="ch wi claude" style="--x:670;--y:885;--h:250;--d:0.28s"><div class="hop"><div class="bd"><img src="assets/img/intro/walk-claude.webp" alt=""></div><i class="emo">!</i></div></div><div class="ch wi gemini" style="--x:860;--y:885;--h:250;--d:0.56s"><div class="hop"><div class="bd"><img src="assets/img/intro/walk-gemini.webp" alt=""></div><i class="emo">!</i></div></div><div class="ch wi grok" style="--x:1050;--y:885;--h:250;--d:.84s"><div class="hop"><div class="bd"><img src="assets/img/intro/walk-grok.webp" alt=""></div><i class="emo">!</i></div></div></div>
+    <div class="beat" data-b="1"><img class="bg" src="assets/img/intro/bg-2-artroom.webp" alt="이젤이 놓인 미술실과 창 너머 도서관"><div class="ch idle gpt" style="--x:300;--y:800;--h:250;--d:0s"><div class="hop"><div class="bd"><img src="assets/img/intro/class-gpt.webp" alt=""></div><i class="emo">!</i></div></div><div class="ch idle gemini" style="--x:890;--y:800;--h:250;--d:0.3s"><div class="hop"><div class="bd"><img src="assets/img/intro/class-gemini.webp" alt=""></div><i class="emo">!</i></div></div><div class="ch idle grok" style="--x:1180;--y:800;--h:240;--d:0.6s"><div class="hop"><div class="bd"><img src="assets/img/intro/class-grok.webp" alt=""></div><i class="emo">!</i></div></div><div class="ch win claude" style="--x:1250;--y:412;--h:140;--d:0s"><div class="hop"><div class="bd"><img src="assets/img/intro/class-claude.webp" alt=""></div><i class="emo">!</i></div></div><span class="sfx" style="left:576px;top:590px">땡땡이!</span><span class="ring" style="left:576px;top:700px"></span></div>
+    <div class="beat" data-b="2"><img class="bg" src="assets/img/intro/bg-3-hall.webp" alt="보라 커튼이 걸린 졸업식 무대"><span class="bn">졸업을 축하해!</span><div class="ch jp gpt" style="--x:480;--y:738;--h:225;--d:0.0s"><div class="hop"><div class="bd"><img src="assets/img/intro/cheer-gpt.webp" alt=""><img class="cap" src="assets/img/intro/cap.webp" alt=""></div><i class="emo">!</i></div></div><div class="ch jp claude" style="--x:680;--y:738;--h:225;--d:0.15s"><div class="hop"><div class="bd"><img src="assets/img/intro/cheer-claude.webp" alt=""><img class="cap" src="assets/img/intro/cap.webp" alt=""></div><i class="emo">!</i></div></div><div class="ch jp gemini" style="--x:880;--y:738;--h:225;--d:0.3s"><div class="hop"><div class="bd"><img src="assets/img/intro/cheer-gemini.webp" alt=""><img class="cap" src="assets/img/intro/cap.webp" alt=""></div><i class="emo">!</i></div></div><div class="ch jp grok" style="--x:1080;--y:738;--h:225;--d:.45s"><div class="hop"><div class="bd"><img src="assets/img/intro/cheer-grok.webp" alt=""><img class="cap" src="assets/img/intro/cap.webp" alt=""></div><i class="emo">!</i></div></div><div class="conf" aria-hidden="true"></div></div>
+    <div class="beat" data-b="3"><img class="bg" src="assets/img/intro/bg-4-door-closed.webp" alt="ENTRANCE 문이 있는 학교 복도"><img class="bg bg2" src="assets/img/intro/bg-5-door-open.webp" alt=""><div class="ch back all" style="--x:768;--y:640;--h:600;--d:0s"><div class="hop"><div class="bd"><img src="assets/img/intro/back.webp" alt=""></div></div></div><span class="light"></span></div>
+    <div class="beat" data-b="4"><img class="bg" src="assets/img/intro/bg-6-street.webp" alt="카페와 버스정류장이 있는 사람들의 거리"><div class="ch wi gpt" style="--x:500;--y:855;--h:240;--d:0.0s"><div class="hop"><div class="bd"><img src="assets/img/intro/walk-gpt.webp" alt=""></div><i class="emo">!</i></div></div><div class="ch wi claude" style="--x:690;--y:855;--h:240;--d:0.28s"><div class="hop"><div class="bd"><img src="assets/img/intro/walk-claude.webp" alt=""></div><i class="emo">!</i></div></div><div class="ch wi gemini" style="--x:880;--y:855;--h:240;--d:0.56s"><div class="hop"><div class="bd"><img src="assets/img/intro/walk-gemini.webp" alt=""></div><i class="emo">!</i></div></div><div class="ch wi grok" style="--x:1070;--y:855;--h:240;--d:.84s"><div class="hop"><div class="bd"><img src="assets/img/intro/walk-grok.webp" alt=""></div><i class="emo">!</i></div></div></div>
   </div>
-  <div class="intro-track" id="introTrack">
-
-    <section class="cut" data-d="4200">
-      <p class="narr">여기는 <b>AI 학교</b>.<br>인간을 만나기 전, AI들이 공부하는 곳.</p>
-      <div class="frame kb"><img src="assets/img/bg-school.webp" alt="꽃이 핀 미래형 AI 학교 캠퍼스"></div>
-    </section>
-
-    <section class="cut" data-d="5400">
-      <p class="narr">올해 신입생은 넷.</p>
-      <div class="lineup">
-        <figure class="kid" style="--i:0"><img src="assets/img/char-gpt.webp" alt="GPT 캐릭터"><figcaption><b>GPT</b><span>"뭐든 다 해볼래! 그림도, 대화도!"</span></figcaption></figure>
-        <figure class="kid" style="--i:1"><img src="assets/img/char-claude.webp" alt="Claude 캐릭터"><figcaption><b>Claude</b><span>"글이랑 코드는 나한테 맡겨."</span></figcaption></figure>
-        <figure class="kid" style="--i:2"><img src="assets/img/char-gemini.webp" alt="Gemini 캐릭터"><figcaption><b>Gemini</b><span>"보고, 듣고, 검색하고, 사진 편집까지!"</span></figcaption></figure>
-        <figure class="kid" style="--i:3"><img src="assets/img/char-grok.webp" alt="Grok 캐릭터"><figcaption><b>Grok</b><span>"…실시간 소식은 내가 제일 빨라."</span></figcaption></figure>
+  <div class="flash" id="introFlash"></div>
+  <div class="intro-hud">
+    <div class="intro-bar" id="introBar"></div>
+    <div class="intro-top">
+      <span class="intro-brand">ENTER<span>⏎</span></span>
+      <div class="intro-ctl">
+        <button class="intro-nav" id="introPrev" type="button" aria-label="이전 장면">‹</button>
+        <button class="intro-nav" id="introNext" type="button" aria-label="다음 장면">›</button>
+        <button class="intro-skip" id="introSkip" type="button">건너뛰기</button>
       </div>
-    </section>
-
-    <section class="cut" data-d="5800">
-      <p class="narr">각자 듣고 싶은 수업만 골라 듣는 학교.</p>
-      <div class="sheet">
-        <div class="sheet-h">2026 봄학기 수강 신청 결과</div>
-        <div class="row"><img src="assets/img/char-gpt.webp" alt=""><b>GPT</b><span>글쓰기</span><span>이미지 그리기</span><span>음성 대화</span><span>검색</span></div>
-        <div class="row"><img src="assets/img/char-claude.webp" alt=""><b>Claude</b><span>글쓰기</span><span>코딩</span><span>긴 문서 읽기</span><span class="skip">이미지 그리기<i class="stamp">결석</i></span></div>
-        <div class="row"><img src="assets/img/char-gemini.webp" alt=""><b>Gemini</b><span>영상 이해</span><span>사진 편집</span><span>검색</span><span>이미지 그리기</span></div>
-        <div class="row"><img src="assets/img/char-grok.webp" alt=""><b>Grok</b><span>실시간 뉴스</span><span>농담</span><span>이미지 그리기</span></div>
-      </div>
-    </section>
-
-    <section class="cut" data-d="4800">
-      <p class="narr">미술 시간. 그런데 한 자리가 비어 있다…</p>
-      <div class="frame">
-        <img src="assets/img/scene-art.webp" alt="미술 수업 중인 GPT, Gemini, Grok과 창밖 도서관의 Claude">
-        <span class="sfx" style="left:6%;top:8%">땡땡이!</span>
-        <span class="bub" style="right:4%;top:5%">그림은 패스~<br>난 도서관!</span>
-      </div>
-    </section>
-
-    <section class="cut" data-d="4600">
-      <p class="narr">그리고 드디어, 졸업식.</p>
-      <div class="frame">
-        <img src="assets/img/scene-grad.webp" alt="졸업모를 던지며 기뻐하는 네 캐릭터">
-        <span class="bub big" style="left:50%;top:70%;transform:translateX(-50%)">이제 인간을 만나러 가자!</span>
-      </div>
-    </section>
-
-    <section class="cut" data-d="4600">
-      <p class="narr">학교 끝의 커다란 문, <b>Entrance</b>.</p>
-      <div class="frame glow">
-        <img src="assets/img/scene-entrance.webp" alt="손을 잡고 빛나는 Entrance 문 앞에 선 네 캐릭터의 뒷모습">
-        <span class="bub big" style="left:6%;top:30%">우리 가보자!</span>
-      </div>
-    </section>
-
-    <section class="cut" data-d="0">
-      <p class="narr">문 너머엔, 인간들이 기다리고 있었다.</p>
-      <div class="frame kb"><img src="assets/img/bg-street.webp" alt="AI와 사람이 함께 지내는 꽃길 거리"></div>
-      <div class="finale">
-        <p class="fin-line">그리고 그 인간이 바로 <b>너</b>야.</p>
-        <div class="fin-btns">
-          <a class="btn pri" data-apply href="#">딸깍, 지원하기</a>
-          <button class="btn ghost" id="introClose" type="button">사이트 둘러보기</button>
-        </div>
-      </div>
-    </section>
+    </div>
   </div>
-  <button class="intro-nav prev" id="introPrev" type="button" aria-label="이전 컷">‹</button>
-  <button class="intro-nav next" id="introNext" type="button" aria-label="다음 컷">›</button>
+  <div class="dlg" id="introDlg" aria-live="polite">
+    <span class="who" id="introWho"><img alt=""><b></b></span>
+    <p class="say" id="introSay"></p>
+    <i class="more" aria-hidden="true">▼</i>
+  </div>
+  <div class="finale">
+    <p class="fin-line">그리고 그 인간이 바로 <b>너</b>야.</p>
+    <div class="fin-btns">
+      <a class="btn pri" data-apply href="#">딸깍, 지원하기</a>
+      <button class="btn ghost" id="introClose" type="button">사이트 둘러보기</button>
+    </div>
+  </div>
 </div>
 
 <!-- ============ 헤더 ============ -->
