@@ -1,0 +1,137 @@
+{
+ "id": "which-ai",
+ "series": "AI 고르는 법",
+ "cards": [
+  {
+   "type": "cover",
+   "kick": "AI 고르는 법 · 저장 필수",
+   "title": "AI, 뭐 써야 돼?",
+   "sub": "상황별로 <b>딱</b> 정리해줄게.<br>넷 다 무료로 시작 가능!",
+   "chars": [
+    {
+     "who": "gpt"
+    },
+    {
+     "who": "claude"
+    },
+    {
+     "who": "gemini"
+    },
+    {
+     "who": "grok"
+    }
+   ],
+   "bubble": {
+    "who": "grok",
+    "text": "…아직도 하나만 써?"
+   }
+  },
+  {
+   "type": "duo",
+   "title": "일단 뭐든 vs <mark>글·코드</mark>",
+   "rows": [
+    {
+     "who": "gpt",
+     "tag": "만능형",
+     "role": "뭘 쓸지 모르겠으면 일단",
+     "mock": {
+      "msgs": [
+       [
+        "me",
+        "동아리 발표 표지 그림 그려줘"
+       ],
+       [
+        "ai",
+        "<img class=\"gen\" src=\"asset:examples/draw.webp\" alt=\"\">"
+       ]
+      ]
+     }
+    },
+    {
+     "who": "claude",
+     "tag": "글·코드 장인",
+     "role": "리포트·긴 PDF·코딩",
+     "mock": {
+      "msgs": [
+       [
+        "me",
+        "이 40쪽 PDF, 핵심만 3줄로"
+       ],
+       [
+        "ai",
+        "① 연구 질문 ② 핵심 결과 ③ 한계<br>3줄로 정리했어요 ✍️"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "duo",
+   "title": "<mark>사진·검색</mark> vs 지금 뜨는 것",
+   "rows": [
+    {
+     "who": "gemini",
+     "tag": "구글 연동",
+     "role": "검색·사진 편집·유튜브",
+     "mock": {
+      "msgs": [
+       [
+        "me",
+        "닫힌 문을 열고 빛이 들어오게 바꿔줘"
+       ],
+       [
+        "ai",
+        "<span class=\"ba2\"><img src=\"asset:examples/before.webp\" alt=\"\"><b>→</b><img src=\"asset:examples/after.webp\" alt=\"\"></span>"
+       ]
+      ]
+     }
+    },
+    {
+     "who": "grok",
+     "tag": "X 실시간",
+     "role": "방금 뜬 소식·반응",
+     "mock": {
+      "msgs": [
+       [
+        "me",
+        "지금 화제인 AI 소식 3개"
+       ],
+       [
+        "ai",
+        "· 새 AI 모델 공개 <span class=\"cite\">12분 전</span><br>· 대학 AI 가이드라인 논쟁 <span class=\"cite\">1시간 전</span>"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "title": "상황별 <mark>한 장 정리</mark>",
+   "rows": [
+    {
+     "who": "gpt",
+     "text": "뭘 쓸지 모르겠다 · 그림 한 장"
+    },
+    {
+     "who": "claude",
+     "text": "리포트 · 긴 PDF · 코딩"
+    },
+    {
+     "who": "gemini",
+     "text": "검색 · 사진 편집 · 유튜브 요약"
+    },
+    {
+     "who": "grok",
+     "text": "지금 뜨는 소식 · 반응"
+    }
+   ],
+   "tip": "💡 중요한 답은 <b>두 AI에 같이 물어보고</b> 비교하기",
+   "cta": {
+    "text": "넷 다 써보는 6회차,<br><b>ENTER</b>에서 같이 해요",
+    "small": "신규 부원 모집 · 프로필 링크"
+   }
+  }
+ ]
+}

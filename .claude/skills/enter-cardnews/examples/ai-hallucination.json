@@ -1,0 +1,100 @@
+{
+ "id": "halluc",
+ "series": "AI 거짓말 거르기",
+ "cards": [
+  {
+   "type": "cover",
+   "kick": "과제 망하기 전에 · 3초 체크",
+   "title": "AI가 <mark>당당하게</mark><br>거짓말할 때",
+   "sub": "그럴듯한 오답,<br><b>이렇게</b> 걸러요",
+   "chars": [
+    {
+     "who": "gemini",
+     "pose": "class"
+    },
+    {
+     "who": "grok",
+     "pose": "walk"
+    }
+   ],
+   "bubble": {
+    "who": "grok",
+    "text": "…그거 출처 있어?"
+   }
+  },
+  {
+   "type": "tip",
+   "num": "①",
+   "title": "<mark>출처</mark> + <mark>모르면 모름</mark>",
+   "lead": "두 마디만 붙여도 <b>지어내기가 확 줄어요.</b>",
+   "mock": {
+    "label": "AI 채팅",
+    "msgs": [
+     [
+      "me",
+      "AI 기본법 언제 시행돼? 대학 과제에 영향 있어?<br><u>답마다 출처 붙이고, 확실하지 않으면 \"모름\"이라고 해.</u>"
+     ],
+     [
+      "ai",
+      "· 2026년 1월 22일 시행 <span class=\"cite\">출처: 정부 발표</span><br>· 과제 영향: 법이 직접 정하진 않아요. 학교·수업 규정을 확인하세요. <span class=\"cite no\">모름</span>"
+     ]
+    ]
+   },
+   "presenter": {
+    "who": "grok",
+    "text": "\"모름\"이 나오면<br>오히려 믿을 만한 거야."
+   }
+  },
+  {
+   "type": "tip",
+   "num": "②",
+   "title": "내 자료만 보게 하기",
+   "lead": "<b>NotebookLM</b>은 올린 자료 안에서만 답해요.",
+   "mock": {
+    "label": "NotebookLM",
+    "sources": [
+     "📄 3주차.pdf",
+     "📄 4주차.pdf",
+     "🎙 4주차 녹음"
+    ],
+    "msgs": [
+     [
+      "me",
+      "시험에 나올 개념 3개만 뽑아줘"
+     ],
+     [
+      "ai",
+      "1) 발생주의 <span class=\"cite\">1</span><br>2) 감가상각 <span class=\"cite\">2</span><br>3) 재고자산 평가 <span class=\"cite\">2</span>"
+     ]
+    ]
+   },
+   "presenter": {
+    "who": "gemini",
+    "text": "번호를 누르면<br>원문 위치로 바로 가!"
+   }
+  },
+  {
+   "type": "save",
+   "check": true,
+   "title": "제출 전 <mark>3초 체크</mark>",
+   "items": [
+    {
+     "label": "✅ 1",
+     "text": "숫자·인용마다 출처가 붙어 있나?"
+    },
+    {
+     "label": "✅ 2",
+     "text": "그 링크, 직접 눌러봤나?"
+    },
+    {
+     "label": "✅ 3",
+     "text": "\"모름\"으로 받은 건 직접 찾았나?"
+    }
+   ],
+   "cta": {
+    "text": "AI, <b>떳떳하게</b> 쓰는 법<br>같이 익혀요",
+    "small": "ENTER 과제반 · 프로필 링크"
+   }
+  }
+ ]
+}
